@@ -67,6 +67,12 @@ export default {
           amber: "hsl(var(--rag-amber))",
           green: "hsl(var(--rag-green))",
         },
+        "risk-high": "hsl(var(--risk-high))",
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        success: "hsl(var(--success))",
       },
       borderRadius: {
         lg: "var(--radius)",

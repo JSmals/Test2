@@ -1,7 +1,7 @@
-import { BarChart3, LayoutDashboard } from "lucide-react";
+import { BarChart3, LayoutDashboard, ShieldAlert, PlusCircle } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
-import { companies } from "@/data/portfolioData";
+import { useCompanies } from "@/context/CompanyContext";
 import {
   Sidebar,
   SidebarContent,
@@ -20,6 +20,7 @@ export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const location = useLocation();
+  const { companies } = useCompanies();
 
   return (
     <Sidebar collapsible="icon">
@@ -44,6 +45,30 @@ export function AppSidebar() {
                   >
                     <LayoutDashboard className="mr-2 h-4 w-4" />
                     {!collapsed && <span>Overview</span>}
+                  </NavLink>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <NavLink
+                    to="/risks"
+                    className="hover:bg-sidebar-accent/50"
+                    activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                  >
+                    <ShieldAlert className="mr-2 h-4 w-4" />
+                    {!collapsed && <span>Risk Tracker</span>}
+                  </NavLink>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <NavLink
+                    to="/add-company"
+                    className="hover:bg-sidebar-accent/50"
+                    activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                  >
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    {!collapsed && <span>Bedrijf toevoegen</span>}
                   </NavLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>

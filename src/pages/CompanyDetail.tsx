@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { companies } from "@/data/portfolioData";
+import { useCompanies } from "@/context/CompanyContext";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RAGBadge } from "@/components/RAGBadge";
 import { StageBadge } from "@/components/StageBadge";
@@ -9,6 +9,7 @@ import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, R
 
 const CompanyDetail = () => {
   const { id } = useParams();
+  const { companies } = useCompanies();
   const company = companies.find(c => c.id === id);
 
   if (!company) {

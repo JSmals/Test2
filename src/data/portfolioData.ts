@@ -2,6 +2,18 @@ export type RAGStatus = "Green" | "Amber" | "Red";
 export type FundingStage = "Seed" | "Series A" | "Series B";
 export type Severity = "High" | "Medium" | "Low";
 export type MilestoneStatus = "On track" | "At risk" | "Delayed";
+export type RiskType = "Financial" | "Team" | "Market" | "Product" | "Legal";
+export type RiskStatus = "Open" | "Resolved";
+
+export interface RiskFlag {
+  id: string;
+  companyId: string;
+  type: RiskType;
+  severity: Severity;
+  description: string;
+  dateCreated: string;
+  status: RiskStatus;
+}
 
 export interface FinancialMonth {
   month: string;
@@ -324,3 +336,32 @@ export const companies: Company[] = [
     conclusionRAG: "Red",
   },
 ];
+
+export const riskFlags: RiskFlag[] = [
+  // Verdant AI
+  { id: "r1", companyId: "verdant-ai", type: "Financial", severity: "Medium", description: "Key enterprise deal ($500K ARR) delayed due to procurement freeze", dateCreated: "2026-03-15", status: "Open" },
+  { id: "r2", companyId: "verdant-ai", type: "Market", severity: "Low", description: "Competition from well-funded incumbents increasing", dateCreated: "2026-02-20", status: "Open" },
+  // Leafy Health
+  { id: "r3", companyId: "leafy-health", type: "Financial", severity: "High", description: "Runway critically low — need to close bridge or Seed extension within 2 months", dateCreated: "2026-03-01", status: "Open" },
+  { id: "r4", companyId: "leafy-health", type: "Legal", severity: "Medium", description: "Regulatory timeline uncertain for FDA pathway", dateCreated: "2026-02-10", status: "Open" },
+  { id: "r5", companyId: "leafy-health", type: "Team", severity: "Medium", description: "Key clinical advisor considering departure", dateCreated: "2026-03-20", status: "Open" },
+  // TerraVolt
+  { id: "r6", companyId: "terravolt", type: "Market", severity: "Medium", description: "Supply chain delays for charging hardware components", dateCreated: "2026-03-10", status: "Open" },
+  { id: "r7", companyId: "terravolt", type: "Legal", severity: "Low", description: "Regulatory changes in EU could affect subsidy eligibility", dateCreated: "2026-02-28", status: "Open" },
+  // Nimbus Data
+  { id: "r8", companyId: "nimbus-data", type: "Financial", severity: "High", description: "Company will run out of cash within 2 months without immediate funding", dateCreated: "2026-03-25", status: "Open" },
+  { id: "r9", companyId: "nimbus-data", type: "Team", severity: "High", description: "CTO considering departure — retention risk", dateCreated: "2026-03-28", status: "Open" },
+  { id: "r10", companyId: "nimbus-data", type: "Product", severity: "High", description: "Product-market fit not yet validated at current price point", dateCreated: "2026-03-01", status: "Open" },
+];
+
+export function getCompanyRisks(companyId: string): RiskFlag[] {
+  return riskFlags.filter(r => r.companyId === companyId && r.status === "Open");
+}
+
+export function getHighestRiskSeverity(companyId: string): "none" | Severity {
+  const openRisks = getCompanyRisks(companyId);
+  if (openRisks.length === 0) return "none";
+  if (openRisks.some(r => r.severity === "High")) return "High";
+  if (openRisks.some(r => r.severity === "Medium")) return "Medium";
+  return "Low";
+}

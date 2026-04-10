@@ -45,6 +45,11 @@
     --rag-amber: 45 96% 56%;
     --rag-green: 152 47% 33%;
 
+    --risk-high: 0 65% 50%;
+    --warning: 45 96% 56%;
+    --warning-foreground: 30 80% 25%;
+    --success: 152 47% 33%;
+
     --heading: 0 0% 10%;
     --body: 0 0% 29%;
 
