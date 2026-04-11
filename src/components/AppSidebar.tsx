@@ -92,7 +92,7 @@ export function AppSidebar() {
                       {!collapsed && (
                         <div className="flex items-center justify-between flex-1">
                           <span className="truncate">{c.name}</span>
-                          <RAGBadge status={c.ragStatus} />
+                          <RAGBadge status={c.ragStatus} dotOnly />
                         </div>
                       )}
                     </NavLink>

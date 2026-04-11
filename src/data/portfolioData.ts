@@ -1,5 +1,6 @@
 export type RAGStatus = "Green" | "Amber" | "Red";
 export type FundingStage = "Seed" | "Series A" | "Series B";
+export type Ecosystem = "LSH" | "Earth" | "NDS";
 export type Severity = "High" | "Medium" | "Low";
 export type MilestoneStatus = "On track" | "At risk" | "Delayed";
 export type RiskType = "Financial" | "Team" | "Market" | "Product" | "Legal";
@@ -64,6 +65,8 @@ export interface Company {
   name: string;
   sector: string;
   stage: FundingStage;
+  ecosystem: Ecosystem;
+  invested: number;
   mrr: number;
   arr: number;
   grossProfit: number;
@@ -96,6 +99,8 @@ export const companies: Company[] = [
     name: "Verdant AI",
     sector: "AI / SaaS",
     stage: "Series A",
+    ecosystem: "NDS",
+    invested: 3000000,
     mrr: 185000,
     arr: 2220000,
     grossProfit: 148000,
@@ -156,6 +161,8 @@ export const companies: Company[] = [
     name: "Leafy Health",
     sector: "HealthTech",
     stage: "Seed",
+    ecosystem: "LSH",
+    invested: 500000,
     mrr: 22000,
     arr: 264000,
     grossProfit: 15400,
@@ -218,6 +225,8 @@ export const companies: Company[] = [
     name: "TerraVolt Energy",
     sector: "CleanTech",
     stage: "Series B",
+    ecosystem: "Earth",
+    invested: 8000000,
     mrr: 520000,
     arr: 6240000,
     grossProfit: 312000,
@@ -280,6 +289,8 @@ export const companies: Company[] = [
     name: "Nimbus Data",
     sector: "Data Infrastructure",
     stage: "Seed",
+    ecosystem: "NDS",
+    invested: 750000,
     mrr: 8000,
     arr: 96000,
     grossProfit: 4800,
@@ -365,3 +376,22 @@ export function getHighestRiskSeverity(companyId: string): "none" | Severity {
   if (openRisks.some(r => r.severity === "Medium")) return "Medium";
   return "Low";
 }
+
+// Portfolio-level configuration
+export const portfolioConfig = {
+  totalFundSize: 25000000, // €25M total fund size — pas dit aan naar je werkelijke fondsmaat
+};
+
+// Ecosystem labels for display
+export const ecosystemLabels: Record<Ecosystem, string> = {
+  LSH: "Life Sciences & Health",
+  Earth: "Earth",
+  NDS: "New Digital Solutions",
+};
+
+// Ecosystem colors for charts
+export const ecosystemColors: Record<Ecosystem, string> = {
+  LSH: "#6366F1",
+  Earth: "#22C55E",
+  NDS: "#F59E0B",
+};

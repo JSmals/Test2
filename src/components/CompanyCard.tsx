@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Company } from "@/data/portfolioData";
+import { Company, ecosystemColors, Ecosystem } from "@/data/portfolioData";
 import { RAGBadge } from "./RAGBadge";
 import { StageBadge } from "./StageBadge";
 import { formatCurrency, runwayColor } from "@/lib/format";
@@ -22,11 +22,19 @@ export function CompanyCard({ company }: { company: Company }) {
             <p className="text-xs text-muted-foreground">{c.sector}</p>
           </div>
         </div>
-        <RAGBadge status={c.ragStatus} />
+        <RAGBadge status={c.ragStatus} dotOnly />
       </div>
 
       <div className="flex items-center gap-2 mb-4">
         <StageBadge stage={c.stage} />
+        {c.ecosystem && (
+          <span
+            className="inline-block rounded-full px-2.5 py-0.5 text-xs font-medium text-white"
+            style={{ backgroundColor: ecosystemColors[c.ecosystem as Ecosystem] || "#888" }}
+          >
+            {c.ecosystem}
+          </span>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-3 text-xs">
